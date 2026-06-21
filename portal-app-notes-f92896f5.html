@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hth · 日常查询与对照</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f4f5f6;
+            color: #1e1f24;
+            line-height: 1.65;
+            padding: 2rem 1.25rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 880px;
+            width: 100%;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 2.5rem;
+            padding-top: 0.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            letter-spacing: -0.01em;
+            color: #191c20;
+            margin-bottom: 0.45rem;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #5b6069;
+            border-left: 3px solid #b0b7c4;
+            padding-left: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 卡片通用 */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0e3e9;
+            border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 6px 18px rgba(0, 0, 0, 0.03);
+            padding: 1.8rem 1.8rem 2rem;
+            margin-bottom: 1.8rem;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #15171c;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #edf0f4;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            color: #2d313a;
+        }
+
+        .card-body p {
+            margin-bottom: 0.9rem;
+        }
+
+        .card-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 亮点网格 */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .highlight-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            border: 1px solid #e8ebf0;
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-weight: 550;
+            font-size: 1rem;
+            color: #1c2028;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-item span {
+            font-size: 0.92rem;
+            color: #494f5a;
+        }
+
+        /* 使用建议列表 */
+        .suggest-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .suggest-list li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.4rem;
+            position: relative;
+        }
+
+        .suggest-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0.1rem;
+            color: #8b93a3;
+        }
+
+        /* 内联链接样式 */
+        .inline-link {
+            color: #1e3d6b;
+            text-decoration: none;
+            border-bottom: 1px dotted #b9c2d1;
+            transition: border-color 0.15s, color 0.15s;
+            font-weight: 450;
+        }
+
+        .inline-link:hover {
+            color: #0a1f3b;
+            border-bottom-color: #0a1f3b;
+        }
+
+        /* faq */
+        .faq-item {
+            margin-bottom: 0.9rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #1b1e26;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-a {
+            color: #424753;
+            padding-left: 0.2rem;
+        }
+
+        /* 提示条 */
+        .note-box {
+            background: #f1f3f6;
+            border-left: 4px solid #b6becd;
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            color: #313642;
+            margin: 1.2rem 0 0.2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.9rem 2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .card {
+                padding: 1.4rem 1.1rem 1.5rem;
+            }
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+            .hero .sub {
+                font-size: 0.92rem;
+                padding-left: 0.75rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .card-title {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 非常克制的页脚 */
+        .footer-note {
+            margin-top: 2.2rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #8a909e;
+            border-top: 1px solid #e0e4eb;
+            padding-top: 1.6rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>日常查询 · 对照 · 延伸阅读</h1>
+        <div class="sub">hth 为那些习惯反复确认、喜欢比较信息、希望保持自己节奏的人准备</div>
+    </div>
+
+    <!-- 摘要卡片 -->
+    <div class="card">
+        <div class="card-title">摘要</div>
+        <div class="card-body">
+            <p>很多人查找信息时会经历三个阶段：先快速定位一个线索，然后与手头已有内容对照核实，最后顺着线索再去延伸阅读。如果你也经常这样处理信息，<a href="https://portal-app-hth.com" class="inline-link">hth</a> 可以被视作一个安静的辅助点——它不替你判断，但给你一个可以反复回来比对的结构。</p>
+            <p>页面本身保持简洁，没有多余的推送或浮层，适合那些不想被算法裹挟、想自己决定下一步看什么的用户。</p>
+        </div>
+    </div>
+
+    <!-- 亮点卡片 -->
+    <div class="card">
+        <div class="card-title">几个值得留意的特点</div>
+        <div class="card-body">
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <strong>对照式布局</strong>
+                    <span>信息以并列或分段方式呈现，方便前后比对，减少来回切换的成本。</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>低干扰界面</strong>
+                    <span>没有自动播放、弹窗或强提醒，页面的节奏由你控制。</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>内容密度适中</strong>
+                    <span>每一块信息都保留了足够的留白，阅读时可以随时停下思考。</span>
+                </div>
+                <div class="highlight-item">
+                    <strong>持续积累</strong>
+                    <span>结构稳定但不僵化，适合作为长期参考的定点。</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用建议 + 场景 -->
+    <div class="card">
+        <div class="card-title">使用建议 · 场景</div>
+        <div class="card-body">
+            <p>以下是一些自然的使用情形，不一定适合所有人，但如果你有类似习惯，或许会发现 <a href="https://portal-app-hth.com" class="inline-link">hth</a> 正好匹配你的工作流：</p>
+            <ul class="suggest-list">
+                <li>当你手头有一段文字或一份笔记，需要找一个中立页面进行逐句对照确认时。</li>
+                <li>当你想要从当前页面延伸出去，但又不想被过多链接分散注意力时——页面本身只提供必要的入口。</li>
+                <li>当你需要向别人展示某个信息结构，希望对方能自己浏览、自己理解，而非依赖你解释时。</li>
+                <li>当你每天或每周固定检查某些信息是否更新，需要一个稳定但又不咄咄逼人的页面作为锚点。</li>
+            </ul>
+            <div class="note-box">
+                试着把它加入书签，但不急着每天打开。需要的时候，它就在那里。
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要卡片  (克制版本) -->
+    <div class="card">
+        <div class="card-title">简短的 FAQ 摘要</div>
+        <div class="card-body">
+            <div class="faq-item">
+                <div class="faq-q">这个页面适合用来做什么？</div>
+                <div class="faq-a">主要适合信息核对、内容对照、以及作为延伸阅读的起点。它不是一个工具型产品，更像一个安静的参考面。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">需要注册或登录吗？</div>
+                <div class="faq-a">不需要。页面本身完全开放，可以直接使用。没有用户系统，也不会记录你的浏览行为。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">内容会频繁变化吗？</div>
+                <div class="faq-a">更新节奏平缓，不会突然大幅改动结构。你可以放心把它作为一个稳定的参照点。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="card">
+        <div class="card-title">关于访问 hth 的一些说明</div>
+        <div class="card-body">
+            <p>如果你决定打开 <a href="https://portal-app-hth.com" class="inline-link">hth</a>，下面几点也许值得提前知道：</p>
+            <p>第一，页面通过标准 HTTPS 协议传输，连接本身是加密的。除此之外没有额外的验证机制——它把信任建立在最简单的浏览行为上。</p>
+            <p>第二，网站不要求你提供任何个人信息，也没有嵌入第三方追踪脚本。如果你对隐私比较敏感，这一点应该会让你更放松一些。</p>
+            <p>第三，如果遇到加载问题或内容显示异常，可以先检查本地网络或刷新页面。大部分情况下不需要额外操作。</p>
+            <p>最后，请理解这只是一个普通的页面，不提供投资建议、医疗意见或任何形式的专业决策参考。它更适合作为一个中性的信息参照点。</p>
+        </div>
+    </div>
+
+    <!-- 极简页脚 -->
+    <div class="footer-note">
+        <span>日常查询 · 对照 · 延伸</span>
+    </div>
+
+</div>
+</body>
+</html>
